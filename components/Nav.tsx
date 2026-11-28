@@ -260,11 +260,10 @@ export function Nav() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4">
-        {/* Solid background rather than `backdrop-blur`: a backdrop filter makes
-            the browser re-blur the whole strip behind the bar on every scroll
-            frame, which is one of the most expensive things you can ask a cheap
-            phone to do. At 40% black the bar already reads as glass. */}
-        <nav className="pointer-events-auto mt-5 flex h-14 w-fit max-w-full items-center overflow-x-auto rounded-full border border-white/10 bg-[#0b0b0e] px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* Liquid glass: translucent dark + backdrop blur, so the plexus lines
+            show through softly. The blur region is only the pill itself (not
+            a full-width strip), so the cost on a phone stays small. */}
+        <nav className="pointer-events-auto mt-5 flex h-14 w-fit max-w-full items-center overflow-x-auto rounded-full border border-white/15 bg-[#0b0b0e]/55 px-2 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl backdrop-saturate-150 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* Relative, so the fill can be positioned against the row it slides in. */}
           <div ref={listRef} className="relative flex items-center gap-0 md:gap-1">
             <span
