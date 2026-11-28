@@ -269,12 +269,12 @@ export function Nav() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-end px-4 md:justify-center">
         {/* Solid background rather than `backdrop-blur`: a backdrop filter makes
             the browser re-blur the whole strip behind the bar on every scroll
             frame, which is one of the most expensive things you can ask a cheap
             phone to do. At 40% black the bar already reads as glass. */}
-        <nav className="pointer-events-auto mt-5 flex h-14 w-fit items-center rounded-full border border-white/10 bg-[#0b0b0e]/85 px-2">
+        <nav className="pointer-events-auto mt-5 flex h-14 w-fit items-center rounded-full border border-white/10 bg-[#0b0b0e] px-2">
           {/* Relative, so the fill can be positioned against the row it slides in. */}
           <div ref={listRef} className="relative hidden items-center gap-1 md:flex">
             <span
