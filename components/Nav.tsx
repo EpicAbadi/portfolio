@@ -37,7 +37,6 @@ const SPRING_STIFFNESS = 200;
 const SPRING_DAMPING = 28;
 
 export function Nav() {
-  const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [reduce, setReduce] = useState(false);
 
@@ -76,15 +75,6 @@ export function Nav() {
   const widthRef = useRef(0);
   const rafRef = useRef(0);
   const lastTsRef = useRef(0);
-
-  useEffect(() => {
-    if (!open) return;
-    function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
 
   /**
    * Highlight the section the reader is actually in.
@@ -269,14 +259,14 @@ export function Nav() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-end px-4 md:justify-center">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4">
         {/* Solid background rather than `backdrop-blur`: a backdrop filter makes
             the browser re-blur the whole strip behind the bar on every scroll
             frame, which is one of the most expensive things you can ask a cheap
             phone to do. At 40% black the bar already reads as glass. */}
-        <nav className="pointer-events-auto mt-5 flex h-14 w-fit items-center rounded-full border border-white/10 bg-[#0b0b0e] px-2">
+        <nav className="pointer-events-auto mt-5 flex h-14 w-fit max-w-full items-center overflow-x-auto rounded-full border border-white/10 bg-[#0b0b0e] px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* Relative, so the fill can be positioned against the row it slides in. */}
-          <div ref={listRef} className="relative hidden items-center gap-1 md:flex">
+          <div ref={listRef} className="relative flex items-center gap-0 md:gap-1">
             <span
               ref={fillRef}
               aria-hidden
@@ -289,7 +279,7 @@ export function Nav() {
                 data-nav={link.id}
                 href={`#${link.id}`}
                 aria-current={activeId === link.id ? "true" : undefined}
-                className={`relative inline-flex min-w-[76px] justify-center rounded-full px-3.5 py-2 text-[13px] transition-colors duration-300 ${
+                className={`relative inline-flex min-w-[52px] shrink-0 justify-center rounded-full px-2 py-2 text-xs transition-colors duration-300 md:min-w-[76px] md:px-3.5 md:text-[13px] ${
                   activeId === link.id
                     ? "font-medium text-[#04120c]"
                     : "text-white/60 hover:bg-white/[0.06] hover:text-white"
@@ -299,57 +289,8 @@ export function Nav() {
               </a>
             ))}
           </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="relative flex h-11 w-11 items-center justify-center rounded-full text-white md:hidden"
-          >
-            <span className="sr-only">Menu</span>
-            <span
-              className="absolute h-[1.5px] w-5 bg-current transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
-              style={{ transform: open ? "rotate(45deg)" : "translateY(-3.5px)" }}
-            />
-            <span
-              className="absolute h-[1.5px] w-5 bg-current transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]"
-              style={{ transform: open ? "rotate(-45deg)" : "translateY(3.5px)" }}
-            />
-          </button>
         </nav>
       </header>
-
-      {/* Mobile menu.
-          Mounted only while open, so its links are not focusable behind a closed
-          menu. It animates purely in CSS: the panel fades, and the links stagger
-          by reading an index off a custom property. No animation library is
-          needed for six anchors fading in. */}
-      {open && (
-        <div
-          className="nav-panel fixed inset-0 z-40 flex flex-col items-center justify-center gap-2 bg-[#050507]/97 px-8 text-center md:hidden"
-          data-reduce={reduce ? "" : undefined}
-        >
-          {links.map((link, index) => {
-            const isActive = activeId === link.id;
-
-            return (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={() => setOpen(false)}
-                aria-current={isActive ? "true" : undefined}
-                style={{ "--i": index } as React.CSSProperties}
-                className={`nav-panel-item w-full max-w-xs border-b border-white/[0.07] py-5 text-3xl font-medium tracking-tight transition-colors duration-300 ${
-                  isActive ? "text-[#34d399]" : "text-white"
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </div>
-      )}
     </>
   );
 }
