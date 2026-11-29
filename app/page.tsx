@@ -13,6 +13,7 @@ export default function Home() {
   return (
     <>
       {/* Fixed behind everything. The veil sits over it to push the mesh back. */}
+      <div className="page-bg" aria-hidden />
       <PlexusBackground />
       <div className="plexus-veil" aria-hidden />
 

@@ -47,18 +47,7 @@ html {
      which leaves the fixed plexus canvas (z-index -1) visible above it. If body
      also carried an opaque background it would be painted as a normal box, on
      top of the canvas, and the mesh would be completely hidden. */
-  background:
-    radial-gradient(
-      1100px 560px at 72% -10%,
-      rgba(16, 185, 129, 0.25) 0%,
-      rgba(16, 185, 129, 0) 62%
-    ),
-    radial-gradient(
-      900px 520px at 6% 108%,
-      rgba(5, 150, 105, 0.22) 0%,
-      rgba(5, 150, 105, 0) 58%
-    ),
-    linear-gradient(180deg, #032723 0%, #04332c 48%, #02201c 100%);
+  background: #02201c;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -145,6 +134,32 @@ body {
    z-index -1 puts it above the body background but below every piece of content,
    which is why no section needs its own stacking context.
 --------------------------------------------------------------------------- */
+/* Page background, on its own fixed layer below the plexus canvas.
+   A gradient on `html` is sized to one viewport (the root is h-full) and then
+   repeats down the document, which showed up as a hard horizontal edge every
+   time the page scrolled past one screen height. A fixed layer is exactly one
+   viewport at every scroll position, so the gradient can never tile or cut off.
+   `html` keeps only a flat fallback for overscroll areas. */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      1100px 560px at 72% -10%,
+      rgba(16, 185, 129, 0.25) 0%,
+      rgba(16, 185, 129, 0) 62%
+    ),
+    radial-gradient(
+      900px 520px at 6% 108%,
+      rgba(5, 150, 105, 0.22) 0%,
+      rgba(5, 150, 105, 0) 58%
+    ),
+    linear-gradient(180deg, #032723 0%, #04332c 48%, #02201c 100%);
+  background-repeat: no-repeat;
+}
+
 .plexus {
   position: fixed;
   inset: 0;

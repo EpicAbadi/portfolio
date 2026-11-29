@@ -29,7 +29,7 @@ const spanClass: Record<StackItem["span"], string> = {
 const bgClass: Record<StackItem["bg"], string> = {
   gradient:
     "bg-[radial-gradient(120%_120%_at_0%_0%,rgba(52,211,153,0.14)_0%,rgba(11,11,14,0)_60%)]",
-  tint: "bg-[#111116]",
+  tint: "bg-[#022a25]",
   grid: "dot-grid",
   plain: "",
 };

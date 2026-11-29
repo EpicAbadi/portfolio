@@ -21,7 +21,7 @@ export function Focus() {
           {site.focus.map((item, index) => (
             <Reveal key={item.title} delay={0.06 * index}>
               <div className={`relative ${index === 0 ? "" : "mt-12"}`}>
-                <span className="absolute top-2 -left-[41px] flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#34d399]/40 bg-[#050507]">
+                <span className="absolute top-2 -left-[41px] flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#34d399]/40 bg-[#02201c]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" />
                 </span>
                 <h3 className="text-lg font-medium tracking-tight text-white">
@@ -38,7 +38,7 @@ export function Focus() {
         {/* Closing note, carried as a single card so the columns stay balanced. */}
         <Reveal delay={0.2}>
           <div className="mt-12 rounded-[2rem] border border-white/[0.09] bg-white/[0.02] p-2 lg:mt-0">
-            <div className="flex h-full flex-col rounded-[calc(2rem-0.5rem)] bg-[#0b0b0e] p-7">
+            <div className="flex h-full flex-col rounded-[calc(2rem-0.5rem)] bg-[#022a25] p-7">
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/30 text-[#34d399]">
                 <CheckCircle size={18} weight="light" />
               </span>

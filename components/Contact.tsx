@@ -104,7 +104,7 @@ export function Contact() {
     <section id="contact" className="section">
       <Reveal>
         <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-white/[0.02] p-2">
-          <div className="relative rounded-[calc(2rem-0.5rem)] bg-[#0b0b0e] px-6 py-12 sm:px-8 sm:py-16 md:px-14 md:py-20">
+          <div className="relative rounded-[calc(2rem-0.5rem)] bg-[#022a25] px-6 py-12 sm:px-8 sm:py-16 md:px-14 md:py-20">
             <div
               aria-hidden
               className="pointer-events-none absolute -bottom-32 left-1/2 h-[320px] w-[320px] -translate-x-1/2 rounded-full opacity-50 blur-[110px]"

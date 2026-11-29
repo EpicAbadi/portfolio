@@ -37,7 +37,7 @@ export function Projects() {
                     : {})}
                   className="group flex h-full flex-col rounded-[2rem] border border-white/[0.09] bg-white/[0.02] p-2 transition-colors duration-500 hover:border-[#34d399]/35"
                 >
-                  <div className="flex h-full flex-col rounded-[calc(2rem-0.5rem)] bg-[#0b0b0e] p-6">
+                  <div className="flex h-full flex-col rounded-[calc(2rem-0.5rem)] bg-[#022a25] p-6">
                     <div className="flex items-start justify-between gap-4">
                       <h3 className="text-lg font-medium tracking-tight text-white">
                         {project.title}
