@@ -32,7 +32,7 @@ const NODE_ALPHA = 0.85;
 /** Precomputed stroke colours, indexed by alpha step. */
 const LINE_COLOURS = Array.from(
   { length: ALPHA_STEPS },
-  (_, i) => `rgba(255,255,255,${((i / (ALPHA_STEPS - 1)) * LINE_ALPHA_MAX).toFixed(3)})`,
+  (_, i) => `rgba(110,231,183,${((i / (ALPHA_STEPS - 1)) * LINE_ALPHA_MAX).toFixed(3)})`,
 );
 
 type Node = { x: number; y: number; vx: number; vy: number; r: number };
@@ -115,7 +115,7 @@ export function PlexusBackground() {
       }
 
       // --- nodes ---
-      ctx.fillStyle = `rgba(255,255,255,${NODE_ALPHA})`;
+      ctx.fillStyle = `rgba(110,231,183,${NODE_ALPHA})`;
       ctx.beginPath();
       for (const n of nodes) {
         ctx.moveTo(n.x + n.r, n.y);

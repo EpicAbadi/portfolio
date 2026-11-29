@@ -47,7 +47,18 @@ html {
      which leaves the fixed plexus canvas (z-index -1) visible above it. If body
      also carried an opaque background it would be painted as a normal box, on
      top of the canvas, and the mesh would be completely hidden. */
-  background: #050507;
+  background:
+    radial-gradient(
+      1100px 560px at 72% -10%,
+      rgba(16, 185, 129, 0.25) 0%,
+      rgba(16, 185, 129, 0) 62%
+    ),
+    radial-gradient(
+      900px 520px at 6% 108%,
+      rgba(5, 150, 105, 0.22) 0%,
+      rgba(5, 150, 105, 0) 58%
+    ),
+    linear-gradient(180deg, #032723 0%, #04332c 48%, #02201c 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -156,13 +167,13 @@ body {
       75% 60% at 15% 4%,
       rgba(52, 211, 153, 0.16) 0%,
       rgba(52, 211, 153, 0.05) 38%,
-      rgba(5, 5, 7, 0) 66%
+      rgba(2, 32, 28, 0) 66%
     ),
     linear-gradient(
       to bottom,
-      rgba(5, 5, 7, 0.1) 0%,
-      rgba(5, 5, 7, 0.26) 50%,
-      rgba(5, 5, 7, 0.46) 100%
+      rgba(2, 32, 28, 0.1) 0%,
+      rgba(2, 32, 28, 0.26) 50%,
+      rgba(2, 32, 28, 0.46) 100%
     );
 }
 
